@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predicción Titanic</title>
+    <link rel="stylesheet" href="{% static 'predictor/styles.css' %}">
+</head>
+<body>
+    <h1>¿Sobrevivirías al Titanic?</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        Edad: <input type="number" name="age" step="0.1" required><br>
+        Clase (1/2/3): <input type="number" name="pclass" required><br>
+        Sexo (male/female): <input type="text" name="sex" required><br>
+        Hermanos/Esposos a bordo: <input type="number" name="sibsp" required><br>
+        Padres/Hijos a bordo: <input type="number" name="parch" required><br>
+        Tarifa: <input type="number" step="0.01" name="fare" required><br>
+        Puerto de embarque (C/Q/S): <input type="text" name="embarked" required><br>
+        <input type="submit" value="Predecir">
+    </form>
+
+    {% if prediction is not none %}
+        <h2>Resultado: 
+        {% if prediction == 1 %}
+            ¡Sobrevivirías! 🛳️
+        {% else %}
+            No sobrevivirías 😢
+        {% endif %}
+        </h2>
+    {% endif %}
+</body>
+</html>
